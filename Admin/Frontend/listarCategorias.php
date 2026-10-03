@@ -31,7 +31,7 @@ try {
         </div>
 
         <div style="margin-bottom: 20px; text-align: right;">
-            <a href="criarCategoria.php" class="btn-novo">+ Nova Categoria</a>
+            <a href="addCategoria.php" class="btn-novo">+ Nova Categoria</a>
         </div>
 
         <div class="tabela-conteudo">
@@ -41,6 +41,7 @@ try {
                         <th>ID</th>
                         <th>Nome da Categoria</th>
                         <th>Status</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,11 +59,22 @@ try {
                                         <?php echo $isAtivo ? 'Ativo' : 'Inativo'; ?>
                                     </span>
                                 </td>
+                                <td>
+                                    <?php if ($isAtivo): ?>
+                                        <a href="../Backend/desativarCategoria.php?id=<?php echo $cat['id_categoria']; ?>" 
+                                           class="btn-acao btn-desativar"
+                                           onclick="return confirm('Tem certeza que deseja desativar esta categoria?');">
+                                           Desativar
+                                        </a>
+                                    <?php else: ?>
+                                        <span class="texto-inativo">-</span>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="3" style="text-align: center;">Nenhuma categoria encontrada.</td>
+                            <td colspan="4" style="text-align: center;">Nenhuma categoria encontrada.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
@@ -74,9 +86,17 @@ try {
         </div>
     </div>
 
-    <?php if (isset($_GET['status']) && $_GET['status'] === 'sucesso'): ?>
+    <!-- FEEDBACK VIA ALERT -->
+    <?php if (isset($_GET['status'])): ?>
         <script>
-            alert('Categoria cadastrada com sucesso!');
+            const status = "<?php echo htmlspecialchars($_GET['status']); ?>";
+            if (status === 'sucesso') {
+                alert('Categoria cadastrada com sucesso!');
+            } else if (status === 'desativado') {
+                alert('Categoria desativada com sucesso!');
+            } else if (status === 'erro_sistema') {
+                alert('Ocorreu um erro ao processar a operação.');
+            }
         </script>
     <?php endif; ?>
 
