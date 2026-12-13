@@ -21,11 +21,15 @@ if ($idCategoria > 0) {
         $stmt = $pdo->prepare("UPDATE categorias SET statusCategoria = 0 WHERE id_categoria = :id");
         $stmt->execute([':id' => $idCategoria]);
 
-        header("Location: ../Frontend/listarCategorias.php?status=desativado");
-        exit;
+        if ($stmt->rowCount() > 0) {
+            header("Location: ../Frontend/listarCategorias.php?status=desativado");
+            exit;
+        } else {
+            // Se chegou aqui, o SQL rodou mas não alterou nenhuma linha (ex: tipo ENUM incompatível ou ID inexistente)
+            die("AVISO: Nenhuma linha foi alterada no banco para o ID {$idCategoria}. Verifique no phpMyAdmin o tipo da coluna 'statusCategoria' (deve ser TINYINT(1)).");
+        }
     } catch (\PDOException $e) {
-        header("Location: ../Frontend/listarCategorias.php?status=erro_sistema");
-        exit;
+        die("ERRO SQL AO DESATIVAR: " . $e->getMessage());
     }
 } else {
     header("Location: ../Frontend/listarCategorias.php");

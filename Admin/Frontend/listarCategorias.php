@@ -20,7 +20,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Categorias - PDV</title>
-    <link rel="stylesheet" href="Assets/CSS/listarCategorias.css">
+    <link rel="stylesheet" href="/Pizzaria_PDV/Admin/Frontend/Assets/CSS/listarCategorias.css?v=1">
 </head>
 <body>
 
@@ -31,7 +31,7 @@ try {
         </div>
 
         <div style="margin-bottom: 20px; text-align: right;">
-            <a href="addCategoria.php" class="btn-novo">+ Nova Categoria</a>
+            <a href="criarCategoria.php" class="btn-novo">+ Nova Categoria</a>
         </div>
 
         <div class="tabela-conteudo">
@@ -59,15 +59,19 @@ try {
                                         <?php echo $isAtivo ? 'Ativo' : 'Inativo'; ?>
                                     </span>
                                 </td>
-                                <td>
+                               <td>
                                     <?php if ($isAtivo): ?>
                                         <a href="../Backend/desativarCategoria.php?id=<?php echo $cat['id_categoria']; ?>" 
-                                           class="btn-acao btn-desativar"
-                                           onclick="return confirm('Tem certeza que deseja desativar esta categoria?');">
-                                           Desativar
+                                        class="btn-acao btn-desativar"
+                                        onclick="return confirm('Tem certeza que deseja desativar esta categoria?');">
+                                        Desativar
                                         </a>
                                     <?php else: ?>
-                                        <span class="texto-inativo">-</span>
+                                        <a href="../Backend/reativarCategoria.php?id=<?php echo $cat['id_categoria']; ?>" 
+                                        class="btn-acao btn-reativar"
+                                        onclick="return confirm('Deseja reativar esta categoria?');">
+                                        Reativar
+                                        </a>
                                     <?php endif; ?>
                                 </td>
                             </tr>

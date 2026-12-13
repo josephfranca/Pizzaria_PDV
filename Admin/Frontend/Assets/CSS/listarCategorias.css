@@ -30,3 +30,205 @@
 .texto-inativo {
     color: #555555;
 }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+body{
+    background-color: #121214;
+    color: #e1e1e6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+
+}
+
+/*Container principal da tabela*/
+.tabela-painel {
+    background-color: #202024;
+    border: 1px solid #323238;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 900px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/*Cabeçalho*/
+
+.tabela-header {
+    border-bottom: 1px solid #323238;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.tabela-header h1{
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.tabela-header .subtitulo {
+    font-size: 0.9rem;
+    color: #a8a8b3;
+}
+
+/*Botão "+"*/
+.btn-novo {
+    display: inline-block;
+    background-color: #00875f;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+
+}
+
+.btn-novo:hover {
+    background-color: #00b37e;
+    transform: translateY(-1px);
+}
+
+/* Estrutura da Tabela */
+.tabela-conteudo {
+    overflow-x: auto;
+}
+
+.tabela-dados {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-dados thead {
+    background-color: #121214;
+}
+
+.tabela-dados th {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8d8d99;
+    border-bottom: 2px solid #323238;
+}
+
+.tabela-dados td {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #29292e;
+    vertical-align: middle;
+}
+
+.tabela-dados tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.tabela-dados tbody tr:hover {
+    background-color: #29292e;
+}
+
+/* Coluna de ID com largura fixa */
+.tabela-dados th:first-child,
+.tabela-dados td:first-child {
+    width: 80px;
+    color: #8d8d99;
+    font-weight: bold;
+}
+
+/* Badges de Status (Ativo / Inativo) */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-ativo {
+    background-color: rgba(0, 179, 126, 0.15);
+    color: #00b37e;
+    border: 1px solid rgba(0, 179, 126, 0.4);
+}
+
+.status-inativo {
+    background-color: rgba(247, 90, 104, 0.15);
+    color: #f75a68;
+    border: 1px solid rgba(247, 90, 104, 0.4);
+}
+
+/* Botões e Textos da Coluna Ações */
+.btn-acao {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-desativar {
+    background-color: rgba(247, 90, 104, 0.12);
+    color: #f75a68;
+    border: 1px solid #f75a68;
+}
+
+.btn-desativar:hover {
+    background-color: #f75a68;
+    color: #ffffff;
+}
+
+.texto-inativo {
+    color: #7c7c8a;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+/* Rodapé e Botão Voltar */
+.tabela-rodape {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #323238;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-voltar {
+    color: #a8a8b3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: #29292e;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #323238;
+    color: #ffffff;
+}
+
+.btn-reativar {
+    background-color: rgba(0, 179, 126, 0.12);
+    color: #00b37e;
+    border: 1px solid #00b37e;
+}
+
+.btn-reativar:hover {
+    background-color: #00b37e;
+    color: #ffffff;
+}
